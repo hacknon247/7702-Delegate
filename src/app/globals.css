@@ -1,26 +1,97 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg-deep: #020710;
+  --bg-soft: #08142c;
+  --bg-glow: #122951;
+  --text-strong: #f4f7ff;
+  --text-muted: #a6b5d6;
+  --accent-primary: #44ffd4;
+  --accent-secondary: #ffd477;
+  --card: rgba(4, 11, 24, 0.85);
+  --card-strong: rgba(1, 5, 18, 0.9);
+  --border: rgba(255, 255, 255, 0.14);
+}
+
+:root {
+  --background: var(--bg-deep);
+  --foreground: var(--text-strong);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
 }
 
 body {
-  background: var(--background);
+  min-height: 100vh;
+  margin: 0;
+  background-color: var(--bg-deep);
+  background-image:
+    radial-gradient(60% 40% at 20% 20%, #0f2d62 0%, transparent 55%),
+    radial-gradient(45% 30% at 80% 0%, rgba(68, 255, 212, 0.35) 0%, transparent 60%),
+    linear-gradient(135deg, var(--bg-deep), var(--bg-soft) 60%, var(--bg-glow));
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans), "Space Grotesk", sans-serif;
+  overscroll-behavior: none;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--accent-primary) 70%, transparent);
+  color: #050912;
+}
+
+.glow-orb {
+  position: absolute;
+  pointer-events: none;
+  width: 32rem;
+  height: 32rem;
+  border-radius: 999px;
+  filter: blur(120px);
+  opacity: 0.55;
+  mix-blend-mode: screen;
+  animation: drift 18s ease-in-out infinite alternate;
+}
+
+.glow-orb--one {
+  top: -10rem;
+  right: -4rem;
+  background: #31ffc9;
+}
+
+.glow-orb--two {
+  bottom: -8rem;
+  left: -6rem;
+  background: #ffb347;
+  animation-duration: 22s;
+}
+
+.panel-fade {
+  animation: rise 550ms ease forwards;
+}
+
+@keyframes drift {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.9);
+  }
+  100% {
+    transform: translate3d(-5%, 6%, 0) scale(1.1);
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
